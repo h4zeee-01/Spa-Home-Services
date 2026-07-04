@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::selection { background: #cfe0d3; }
+  @keyframes noorFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes noorPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #ddd3c4; border-radius: 8px; }
+</style>
+</helmet>
+
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; background: #f4efe9; color: #24291f; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- DEMO ROLE SWITCHER -->
+  <div style="position: fixed; z-index: 200; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; background: rgba(36,41,31,0.92); border-radius: 999px; box-shadow: 0 12px 30px rgba(36,41,31,0.28); backdrop-filter: blur(6px);">
+    <button onClick="{{ setCustomer }}" style="{{ tabCustomer }}">Customer</button>
+    <button onClick="{{ setSeller }}" style="{{ tabSeller }}">Professional</button>
+    <button onClick="{{ setAdmin }}" style="{{ tabAdmin }}">Admin</button>
+  </div>
+
+  <!-- ===================== CUSTOMER SITE ===================== -->
+  <sc-if value="{{ isCustomer }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <!-- NAV -->
+    <header style="position: sticky; top: 0; z-index: 100; background: rgba(244,239,233,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid #e7ded1;">
+      <nav style="max-width: 1200px; margin: 0 auto; padding: 16px clamp(18px,4vw,40px); display: flex; align-items: center; gap: 20px;">
+        <button onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; padding: 0;">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#5f8f72"/><path d="M25.5 12.2a10 10 0 1 0 0 15.6 8 8 0 0 1 0-15.6Z" fill="#f4efe9"/><circle cx="27.5" cy="20" r="2" fill="#c99a6a"/></svg>
+          <span style="font-family: 'Instrument Serif', serif; font-size: 26px; letter-spacing: 0.2px; color: #24291f;">Noorish</span>
+        </button>
+        <div style="flex: 1;"></div>
+        <div style="display: flex; gap: clamp(14px,2vw,26px); align-items: center; flex-wrap: wrap;" data-nav-links>
+          <button onClick="{{ goServices }}" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #4a5046;">Services</button>
+          <button onClick="{{ goTraining }}" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #4a5046;">Academy</button>
+          <button onClick="{{ goReviews }}" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #4a5046;">Reviews</button>
+          <button onClick="{{ goAccount }}" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #4a5046;">My Bookings</button>
+        </div>
+        <button onClick="{{ goServices }}" style="position: relative; display: flex; align-items: center; gap: 8px; background: #24291f; color: #f4efe9; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; padding: 11px 18px; border-radius: 999px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Book now
+          <sc-if value="{{ cartCount }}" hint-placeholder-val="{{ 0 }}"><span style="background: #c99a6a; color: #fff; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;">{{ cartCount }}</span></sc-if>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ============ HOME VIEW ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="animation: noorFade 0.5s ease;">
+      <!-- HERO -->
+      <section style="max-width: 1200px; margin: 0 auto; padding: clamp(30px,5vw,64px) clamp(18px,4vw,40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: clamp(28px,5vw,56px); align-items: center;">
+        <div style="animation: noorFade 0.6s ease;">
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: #e9f0ea; color: #3c6b50; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 22px;">
+            <span style="width: 7px; height: 7px; border-radius: 999px; background: #5f8f72; animation: noorPulse 2s infinite;"></span>
+            Now serving Karachi, Lahore &amp; Islamabad
+          </div>
+          <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(42px,6.5vw,72px); line-height: 1.02; letter-spacing: -0.5px; margin: 0 0 20px;">The salon comes<br>to <span style="font-style: italic; color: #5f8f72;">you</span>.</h1>
+          <p style="font-size: clamp(16px,1.7vw,19px); line-height: 1.6; color: #5c6156; max-width: 460px; margin: 0 0 30px;">Facials, massages, waxing &amp; more — delivered to your doorstep by trained, vetted professionals using premium products. No traffic, no waiting rooms, no salon markup.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px;">
+            <button onClick="{{ goServices }}" style="background: #5f8f72; color: #fff; border: none; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; padding: 15px 28px; border-radius: 999px; box-shadow: 0 10px 24px rgba(95,143,114,0.32);">Book your session</button>
+            <button onClick="{{ goTraining }}" style="background: #fffdf9; color: #24291f; border: 1px solid #e0d6c7; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; padding: 15px 28px; border-radius: 999px;">Join the Academy</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: clamp(20px,4vw,40px);">
+            <div><div style="font-family: 'Instrument Serif', serif; font-size: 32px; color: #24291f;">12k+</div><div style="font-size: 13px; color: #77796e; font-weight: 500;">Home sessions</div></div>
+            <div><div style="font-family: 'Instrument Serif', serif; font-size: 32px; color: #24291f;">4.9★</div><div style="font-size: 13px; color: #77796e; font-weight: 500;">Avg. rating</div></div>
+            <div><div style="font-family: 'Instrument Serif', serif; font-size: 32px; color: #24291f;">300+</div><div style="font-size: 13px; color: #77796e; font-weight: 500;">Vetted pros</div></div>
+          </div>
+        </div>
+        <div style="position: relative; animation: noorFade 0.7s ease;">
+          <div style="position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(135deg,#e9f0ea,#f0e6d8); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;">
+            <img src="./Hero.jpg" alt="Spa professional at work" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(255,253,249,0.94); backdrop-filter: blur(8px); border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 12px 30px rgba(36,41,31,0.14);">
+            <div style="width: 42px; height: 42px; border-radius: 999px; background: #5f8f72; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">SA</div>
+            <div style="flex: 1;"><div style="font-weight: 700; font-size: 14px;">Sana is on the way</div><div style="font-size: 12px; color: #77796e;">Hydra Facial · arriving 3:40 PM</div></div>
+            <div style="font-size: 12px; font-weight: 700; color: #5f8f72; background: #e9f0ea; padding: 5px 10px; border-radius: 999px;">Live</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST STRIP -->
+      <section style="background: #24291f; color: #ded8cc;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 22px clamp(18px,4vw,40px); display: flex; flex-wrap: wrap; gap: clamp(16px,4vw,44px); justify-content: center; align-items: center; font-size: 14px; font-weight: 500;">
+          <div style="display: flex; align-items: center; gap: 9px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb79b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Vetted &amp; background-checked pros</div>
+          <div style="display: flex; align-items: center; gap: 9px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb79b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fixed, transparent pricing</div>
+          <div style="display: flex; align-items: center; gap: 9px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb79b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Same-day appointments</div>
+          <div style="display: flex; align-items: center; gap: 9px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb79b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg>Premium, approved products</div>
+        </div>
+      </section>
+
+      <!-- POPULAR SERVICES -->
+      <section style="max-width: 1200px; margin: 0 auto; padding: clamp(44px,6vw,72px) clamp(18px,4vw,40px);">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 34px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5f8f72; margin-bottom: 10px;">Our menu</div>
+            <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px,4.5vw,46px); margin: 0; letter-spacing: -0.3px;">Popular at-home services</h2>
+          </div>
+          <button onClick="{{ goServices }}" style="background: none; border: 1px solid #d9cfbf; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px; color: #24291f;">View full menu →</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 18px;">
+          <sc-for list="{{ featured }}" as="svc" hint-placeholder-count="4">
+            <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="aspect-ratio: 16/10; background: {{ svc.tint }}; position: relative; display: flex; align-items: center; justify-content: center;">
+                <div style="color: #a99c86; font-family: monospace; font-size: 11px; letter-spacing: 0.5px;">{{ svc.name }}</div>
+                <div style="position: absolute; top: 12px; right: 12px; background: rgba(255,253,249,0.94); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; color: #3c6b50;">{{ svc.durationLabel }}</div>
+              </div>
+              <div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 17px; margin-bottom: 5px;">{{ svc.name }}</div>
+                  <div style="font-size: 13px; color: #77796e; line-height: 1.5;">{{ svc.blurb }}</div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div style="font-family: 'Instrument Serif', serif; font-size: 22px; color: #24291f;">{{ svc.priceLabel }}</div>
+                  <button onClick="{{ svc.add }}" style="background: #e9f0ea; color: #3c6b50; border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 15px; border-radius: 999px;">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section style="background: #e9f0ea;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: clamp(44px,6vw,72px) clamp(18px,4vw,40px);">
+          <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px,4.5vw,46px); margin: 0 0 8px; text-align: center; letter-spacing: -0.3px;">Booked in a minute, pampered at home</h2>
+          <p style="text-align: center; color: #5c6156; margin: 0 auto 44px; max-width: 480px; font-size: 16px;">Four simple steps between you and your me-time.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px;">
+            <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+              <div style="background: #fffdf9; border-radius: 22px; padding: 26px; position: relative;">
+                <div style="width: 44px; height: 44px; border-radius: 14px; background: #5f8f72; color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;"><span style="font-family: 'Instrument Serif', serif; font-size: 22px;">{{ st.num }}</span></div>
+                <div style="font-weight: 700; font-size: 17px; margin-bottom: 7px;">{{ st.title }}</div>
+                <div style="font-size: 14px; color: #77796e; line-height: 1.55;">{{ st.body }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIAL -->
+      <section style="max-width: 1000px; margin: 0 auto; padding: clamp(44px,6vw,80px) clamp(18px,4vw,40px); text-align: center;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#c99a6a" style="margin-bottom: 20px;"><path d="M9.5 5C6.5 5 4 7.5 4 10.5c0 2.6 1.9 4.7 4.4 5.1-.2 1.6-1.4 2.9-3 3.4l.6 1c3.3-.9 5.6-3.9 5.6-7.9V10.5C11.6 7 10.9 5 9.5 5Zm9 0C15.5 5 13 7.5 13 10.5c0 2.6 1.9 4.7 4.4 5.1-.2 1.6-1.4 2.9-3 3.4l.6 1c3.3-.9 5.6-3.9 5.6-7.9V10.5C20.6 7 19.9 5 18.5 5Z"/></svg>
+        <p style="font-family: 'Instrument Serif', serif; font-size: clamp(24px,3.5vw,38px); line-height: 1.3; margin: 0 0 24px; letter-spacing: -0.3px;">"I booked a Hydra Facial on my lunch break and the therapist arrived that evening with everything set up. Felt like a luxury spa in my own lounge."</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+          <div style="width: 46px; height: 46px; border-radius: 999px; background: #c99a6a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">HK</div>
+          <div style="text-align: left;"><div style="font-weight: 700; font-size: 15px;">Hira Khan</div><div style="font-size: 13px; color: #77796e;">Clifton, Karachi</div></div>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <section style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(18px,4vw,40px) clamp(44px,6vw,72px);">
+        <div style="background: #24291f; border-radius: 28px; padding: clamp(32px,5vw,56px); display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 24px; align-items: center; overflow: hidden; position: relative;">
+          <div style="position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 999px; background: radial-gradient(circle,#3c6b50,transparent 70%); opacity: 0.5;"></div>
+          <div style="position: relative;">
+            <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; color: #f4efe9; font-size: clamp(28px,4vw,42px); margin: 0 0 12px; letter-spacing: -0.3px;">Your first session is 20% off</h2>
+            <p style="color: #b8b2a4; margin: 0; font-size: 16px; line-height: 1.6;">Use code <strong style="color: #c99a6a;">NOOR20</strong> at checkout. Cash or card — pay whichever way suits you.</p>
+          </div>
+          <div style="position: relative; display: flex; justify-content: flex-start; gap: 12px; flex-wrap: wrap;">
+            <button onClick="{{ goServices }}" style="background: #5f8f72; color: #fff; border: none; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; padding: 15px 28px; border-radius: 999px;">Claim offer</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+
+  <!-- ============ SERVICES VIEW ============ -->
+    <sc-if value="{{ isServices }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width: 1200px; margin: 0 auto; padding: clamp(28px,4vw,44px) clamp(18px,4vw,40px); animation: noorFade 0.4s ease;">
+      <div style="margin-bottom: 28px;">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5f8f72; margin-bottom: 8px;">Step 1 of 3 · Choose services</div>
+        <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px,5vw,52px); margin: 0; letter-spacing: -0.4px;">Build your home spa menu</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start;">
+        <!-- service list -->
+        <div style="flex: 2; min-width: 300px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px;">
+            <sc-for list="{{ allServices }}" as="svc" hint-placeholder-count="7">
+              <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
+                <div style="aspect-ratio: 16/9; background: {{ svc.tint }}; position: relative; display: flex; align-items: center; justify-content: center;">
+                  <div style="color: #a99c86; font-family: monospace; font-size: 11px;">{{ svc.name }}</div>
+                  <div style="position: absolute; top: 10px; left: 10px; background: rgba(255,253,249,0.94); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #6b6250;">{{ svc.cat }}</div>
+                </div>
+                <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+                  <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px;">
+                      <div style="font-weight: 700; font-size: 16px;">{{ svc.name }}</div>
+                      <div style="font-size: 12px; color: #77796e; white-space: nowrap;">{{ svc.durationLabel }}</div>
+                    </div>
+                    <div style="font-size: 13px; color: #77796e; line-height: 1.5;">{{ svc.blurb }}</div>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="font-family: 'Instrument Serif', serif; font-size: 22px;">{{ svc.priceLabel }}</div>
+                    <button onClick="{{ svc.add }}" style="background: #5f8f72; color: #fff; border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px;">+ Add</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- cart -->
+        <div style="flex: 1; min-width: 290px; position: sticky; top: 90px; background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; padding: 22px;">
+          <div style="font-weight: 700; font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">Your cart <span style="font-size: 12px; font-weight: 700; color: #3c6b50; background: #e9f0ea; padding: 3px 9px; border-radius: 999px;">{{ cartCount }}</span></div>
+          <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align: center; padding: 24px 10px; color: #9a9284;">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c3bba d" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <div style="font-size: 14px; margin-top: 10px;">No services yet — add one to begin.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cartNotEmpty }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                <sc-for list="{{ cartItems }}" as="ci" hint-placeholder-count="2">
+                  <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0e8db;">
+                    <div style="width: 40px; height: 40px; border-radius: 10px; background: {{ ci.tint }}; flex-shrink: 0;"></div>
+                    <div style="flex: 1; min-width: 0;"><div style="font-weight: 600; font-size: 14px;">{{ ci.name }}</div><div style="font-size: 12px; color: #77796e;">{{ ci.durationLabel }} · {{ ci.priceLabel }}</div></div>
+                    <button onClick="{{ ci.remove }}" style="background: none; border: none; cursor: pointer; color: #b99; padding: 4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b0a99a" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px;"><span style="color: #77796e;">Subtotal</span><span style="font-weight: 600;">{{ subtotalLabel }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 14px;"><span style="color: #77796e;">Home visit fee</span><span style="font-weight: 600; color: #5f8f72;">{{ visitFeeLabel }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; padding-top: 12px; border-top: 1px solid #ece3d5; margin-bottom: 16px;"><span>Total</span><span style="font-family: 'Instrument Serif', serif; font-size: 22px;">{{ grandTotalLabel }}</span></div>
+              <button onClick="{{ goBooking }}" style="width: 100%; background: #24291f; color: #f4efe9; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px; border-radius: 999px;">Continue to schedule →</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ BOOKING VIEW ============ -->
+    <sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 900px; margin: 0 auto; padding: clamp(28px,4vw,44px) clamp(18px,4vw,40px); animation: noorFade 0.4s ease;">
+      <button onClick="{{ goServices }}" style="background: none; border: none; cursor: pointer; color: #77796e; font-family: inherit; font-size: 14px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">← Back to services</button>
+      <div style="margin-bottom: 26px;">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5f8f72; margin-bottom: 8px;">Step 2 of 3 · Schedule &amp; pay</div>
+        <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px,4.5vw,46px); margin: 0; letter-spacing: -0.4px;">When &amp; where should we come?</h1>
+      </div>
+
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 40px; text-align: center; color: #77796e;">Your cart is empty. <button onClick="{{ goServices }}" style="background: none; border: none; color: #5f8f72; font-weight: 700; cursor: pointer; font-family: inherit; font-size: inherit;">Add a service →</button></div>
+      </sc-if>
+
+      <sc-if value="{{ cartNotEmpty }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start;">
+        <div style="flex: 2; min-width: 300px; display: flex; flex-direction: column; gap: 22px;">
+          <!-- date -->
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 22px;">
+            <div style="font-weight: 700; font-size: 16px; margin-bottom: 16px;">Select a date</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <sc-for list="{{ dates }}" as="d" hint-placeholder-count="6">
+                <div onClick="{{ d.pick }}" style="{{ d.cardStyle }}">
+                  <div style="font-size: 12px; color: #77796e; font-weight: 600;">{{ d.dow }}</div>
+                  <div style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1;">{{ d.day }}</div>
+                  <div style="font-size: 11px; color: #9a9284;">{{ d.mon }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <!-- time -->
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 22px;">
+            <div style="font-weight: 700; font-size: 16px; margin-bottom: 16px;">Select a time</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <sc-for list="{{ times }}" as="t" hint-placeholder-count="6">
+                <div onClick="{{ t.pick }}" style="{{ t.cardStyle }}">{{ t.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <!-- address -->
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 22px;">
+            <div style="font-weight: 700; font-size: 16px; margin-bottom: 14px;">Your address</div>
+            <input onInput="{{ setAddress }}" placeholder="House / flat, street, area, city" style="width: 100%; box-sizing: border-box; padding: 13px 16px; border: 1.5px solid #e7ded1; border-radius: 12px; font-family: inherit; font-size: 15px; background: #faf7f1; color: #24291f;" />
+            <div style="font-size: 12px; color: #9a9284; margin-top: 10px;">A professional will arrive with all approved products &amp; equipment.</div>
+          </div>
+          <!-- payment -->
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 22px;">
+            <div style="font-weight: 700; font-size: 16px; margin-bottom: 14px;">Payment method</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <div onClick="{{ selectOnline }}" style="flex: 1; min-width: 200px; cursor: pointer; padding: 16px; border-radius: 14px; border: 1.5px solid {{ payBorderOnline }}; background: {{ payBgOnline }}; display: flex; align-items: center; gap: 12px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5f8f72" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <div><div style="font-weight: 700; font-size: 14px;">Pay online</div><div style="font-size: 12px; color: #77796e;">Card / wallet — secure</div></div>
+              </div>
+              <div onClick="{{ selectCash }}" style="flex: 1; min-width: 200px; cursor: pointer; padding: 16px; border-radius: 14px; border: 1.5px solid {{ payBorderCash }}; background: {{ payBgCash }}; display: flex; align-items: center; gap: 12px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c99a6a" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <div><div style="font-weight: 700; font-size: 14px;">Pay after service</div><div style="font-size: 12px; color: #77796e;">Cash to the professional</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- summary -->
+        <div style="flex: 1; min-width: 280px; position: sticky; top: 90px; background: #24291f; color: #ded8cc; border-radius: 22px; padding: 24px;">
+          <div style="font-weight: 700; font-size: 17px; color: #f4efe9; margin-bottom: 16px;">Booking summary</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+            <sc-for list="{{ cartItems }}" as="ci" hint-placeholder-count="2">
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>{{ ci.name }}</span><span style="font-weight: 600; color: #f4efe9;">{{ ci.priceLabel }}</span></div>
+            </sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; padding-top: 14px; border-top: 1px solid #3a3f34; margin-bottom: 6px;"><span>Subtotal</span><span>{{ subtotalLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 16px;"><span>Home visit</span><span style="color: #8fb79b;">{{ visitFeeLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid #3a3f34; margin-bottom: 20px;"><span style="font-weight: 700; color: #f4efe9;">Total</span><span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: #f4efe9;">{{ grandTotalLabel }}</span></div>
+          <button onClick="{{ confirm }}" disabled="{{ confirmDisabled }}" style="{{ confirmBtnStyle }}">Confirm booking</button>
+          <div style="font-size: 11px; color: #8a8578; text-align: center; margin-top: 12px;">{{ confirmHint }}</div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ============ CONFIRM VIEW ============ -->
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 640px; margin: 0 auto; padding: clamp(36px,6vw,72px) clamp(18px,4vw,40px); animation: noorFade 0.5s ease;">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <div style="width: 70px; height: 70px; border-radius: 999px; background: #e9f0ea; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5f8f72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px,5vw,44px); margin: 0 0 10px; letter-spacing: -0.4px;">You're all booked!</h1>
+        <p style="color: #5c6156; font-size: 16px; margin: 0;">Confirmation <strong style="color: #24291f;">{{ orderId }}</strong> sent to your phone.</p>
+      </div>
+      <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; padding: 24px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #f0e8db; margin-bottom: 18px;">
+          <div style="width: 48px; height: 48px; border-radius: 999px; background: #5f8f72; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">SA</div>
+          <div style="flex: 1;"><div style="font-weight: 700;">{{ orderPro }}</div><div style="font-size: 13px; color: #77796e;">Your assigned professional · 4.9★</div></div>
+          <div style="font-size: 12px; font-weight: 700; color: #3c6b50; background: #e9f0ea; padding: 6px 12px; border-radius: 999px;">Confirmed</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;">
+          <div><div style="font-size: 12px; color: #9a9284; margin-bottom: 3px;">Date</div><div style="font-weight: 600;">{{ orderDate }}</div></div>
+          <div><div style="font-size: 12px; color: #9a9284; margin-bottom: 3px;">Time</div><div style="font-weight: 600;">{{ orderTime }}</div></div>
+          <div><div style="font-size: 12px; color: #9a9284; margin-bottom: 3px;">Payment</div><div style="font-weight: 600;">{{ orderPayLabel }}</div></div>
+          <div><div style="font-size: 12px; color: #9a9284; margin-bottom: 3px;">Total</div><div style="font-weight: 700; color: #5f8f72;">{{ orderTotalLabel }}</div></div>
+        </div>
+        <div style="border-top: 1px solid #f0e8db; padding-top: 16px;">
+          <div style="font-size: 12px; color: #9a9284; margin-bottom: 8px;">Services</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <sc-for list="{{ orderItems }}" as="oi" hint-placeholder-count="1">
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>{{ oi.name }}</span><span style="color: #77796e;">{{ oi.durationLabel }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button onClick="{{ goAccount }}" style="flex: 1; min-width: 160px; background: #24291f; color: #f4efe9; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px; border-radius: 999px;">Track my booking</button>
+        <button onClick="{{ goHome }}" style="flex: 1; min-width: 160px; background: #fffdf9; color: #24291f; border: 1px solid #e0d6c7; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px; border-radius: 999px;">Back to home</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ ACCOUNT / TRACKING VIEW ============ -->
+    <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 900px; margin: 0 auto; padding: clamp(28px,4vw,44px) clamp(18px,4vw,40px); animation: noorFade 0.4s ease;">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <div style="width: 54px; height: 54px; border-radius: 999px; background: #c99a6a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">HK</div>
+        <div><h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(28px,4vw,40px); margin: 0; letter-spacing: -0.3px;">Hi Hira 👋</h1><div style="font-size: 14px; color: #77796e;">Clifton, Karachi · Noorish member since 2025</div></div>
+      </div>
+
+      <!-- active tracker -->
+      <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 24px; padding: clamp(20px,3vw,28px); margin-bottom: 24px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: start; margin-bottom: 24px;">
+          <div>
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5f8f72; margin-bottom: 6px;">Live booking · {{ acctActive.id }}</div>
+            <div style="font-family: 'Instrument Serif', serif; font-size: 26px;">{{ acctActive.service }}</div>
+            <div style="font-size: 14px; color: #77796e; margin-top: 4px;">{{ acctActive.date }} · {{ acctActive.time }} · {{ acctActiveTotal }}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; background: #e9f0ea; padding: 8px 14px; border-radius: 999px;">
+            <span style="width: 8px; height: 8px; border-radius: 999px; background: #5f8f72; animation: noorPulse 1.6s infinite;"></span>
+            <span style="font-size: 13px; font-weight: 700; color: #3c6b50;">On the way</span>
+          </div>
+        </div>
+        <!-- progress -->
+        <div style="display: flex; align-items: center; margin-bottom: 6px;">
+          <sc-for list="{{ acctStages }}" as="s" hint-placeholder-count="5">
+            <div style="display: contents;">
+              <div style="{{ s.dotStyle }}"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if></div>
+              <sc-if value="{{ s.notLast }}" hint-placeholder-val="{{ true }}"><div style="{{ s.lineStyle }}"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <sc-for list="{{ acctStages }}" as="s" hint-placeholder-count="5">
+            <div style="{{ s.labelStyle }}; flex: 1;">{{ s.label }}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #f0e8db;">
+          <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px;">
+            <div style="width: 44px; height: 44px; border-radius: 999px; background: #5f8f72; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">SA</div>
+            <div><div style="font-weight: 700; font-size: 14px;">{{ acctActive.pro }}</div><div style="font-size: 12px; color: #77796e;">Your professional · 4.9★</div></div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button style="background: #e9f0ea; color: #3c6b50; border: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; display: flex; align-items: center; gap: 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.7 2.73a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.35-1.27a2 2 0 0 1 2.11-.45c.87.34 1.79.57 2.73.7A2 2 0 0 1 22 16.92z"/></svg>Call</button>
+            <button style="background: #24291f; color: #f4efe9; border: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px;">Message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- past bookings -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24px; margin: 0;">Past bookings</h2>
+        <button onClick="{{ goServices }}" style="background: #5f8f72; color: #fff; border: none; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 999px;">Book again</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ acctPast }}" as="p" hint-placeholder-count="3">
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <div style="flex: 1; min-width: 180px;"><div style="font-weight: 700; font-size: 15px;">{{ p.service }}</div><div style="font-size: 12px; color: #77796e;">{{ p.id }} · {{ p.date }}</div></div>
+            <div style="color: #c99a6a; font-size: 15px; letter-spacing: 2px;">{{ p.starStr }}</div>
+            <div style="font-weight: 700; min-width: 90px; text-align: right;">{{ p.totalLabel }}</div>
+            <button style="background: none; border: 1px solid #e0d6c7; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 999px; color: #24291f;">Rebook</button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ REVIEWS VIEW ============ -->
+    <sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 1100px; margin: 0 auto; padding: clamp(28px,4vw,44px) clamp(18px,4vw,40px); animation: noorFade 0.4s ease;">
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-bottom: 36px;">
+        <div style="text-align: center; min-width: 200px;">
+          <div style="font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1; color: #24291f;">{{ avgRating }}</div>
+          <div style="color: #c99a6a; font-size: 22px; letter-spacing: 3px; margin: 8px 0;">★★★★★</div>
+          <div style="font-size: 13px; color: #77796e;">{{ reviewCount }} verified reviews</div>
+        </div>
+        <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ ratingBars }}" as="b" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 600; color: #77796e; width: 12px;">{{ b.label }}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#c99a6a"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              <div style="flex: 1; height: 8px; background: #ece3d5; border-radius: 999px; overflow: hidden;"><div style="{{ b.width }} height: 100%; background: #5f8f72; border-radius: 999px;"></div></div>
+              <span style="font-size: 13px; color: #77796e; width: 36px; text-align: right;">{{ b.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="columns: 3 300px; column-gap: 18px;">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="6">
+          <div style="break-inside: avoid; background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 20px; margin-bottom: 18px; display: inline-block; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width: 42px; height: 42px; border-radius: 999px; background: {{ r.tint }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #6b6250;">{{ r.name }}</div>
+              <div style="flex: 1;"><div style="font-weight: 700; font-size: 14px;">{{ r.name }}</div><div style="font-size: 12px; color: #77796e;">{{ r.area }}</div></div>
+            </div>
+            <div style="color: #c99a6a; font-size: 14px; letter-spacing: 2px; margin-bottom: 8px;">{{ r.starStr }}</div>
+            <div style="font-size: 12px; font-weight: 700; color: #3c6b50; background: #e9f0ea; display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;">{{ r.service }}</div>
+            <p style="font-size: 14px; line-height: 1.6; color: #4a5046; margin: 0;">{{ r.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ TRAINING / ACADEMY VIEW ============ -->
+    <sc-if value="{{ isTraining }}" hint-placeholder-val="{{ false }}">
+    <div style="animation: noorFade 0.4s ease;">
+      <section style="max-width: 1100px; margin: 0 auto; padding: clamp(28px,4vw,52px) clamp(18px,4vw,40px);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 36px; align-items: center;">
+          <div>
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: #f7efe4; color: #a5743f; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 20px;">✦ Noorish Academy</div>
+            <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(34px,5.5vw,56px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.5px;">Turn your passion into a <span style="font-style: italic; color: #c99a6a;">profession</span>.</h1>
+            <p style="font-size: 17px; line-height: 1.6; color: #5c6156; max-width: 440px; margin: 0 0 26px;">Hands-on makeup &amp; skincare training for amateurs — taught by senior Noorish professionals. Graduate certified and join our platform to earn from home.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button style="background: #c99a6a; color: #fff; border: none; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; padding: 15px 28px; border-radius: 999px;">Enroll now</button>
+              <button style="background: #fffdf9; color: #24291f; border: 1px solid #e0d6c7; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; padding: 15px 28px; border-radius: 999px;">Download syllabus</button>
+            </div>
+          </div>
+          <div style="position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 5/4; background: #f0e6d8; display: flex; align-items: center; justify-content: center;">
+            <svg width="100%" height="100%" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0;"><defs><pattern id="tstripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f0e6d8"/><rect width="8" height="16" fill="#e9dcc7"/></pattern></defs><rect width="400" height="320" fill="url(#tstripe)"/></svg>
+            <div style="position: relative; text-align: center; color: #a5946f; font-family: monospace;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#b3a077" stroke-width="1.4"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><div style="font-size: 12px; margin-top: 8px; letter-spacing: 1px;">CLASSROOM PHOTO</div></div>
+          </div>
+        </div>
+      </section>
+      <section style="max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px,4vw,40px) clamp(40px,6vw,72px);">
+        <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(26px,4vw,40px); margin: 0 0 24px; letter-spacing: -0.3px;">Choose your course</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 20px;">
+          <sc-for list="{{ courses }}" as="c" hint-placeholder-count="3">
+            <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="aspect-ratio: 16/9; background: {{ c.tint }}; display: flex; align-items: center; justify-content: center; color: #a99c86; font-family: monospace; font-size: 11px;">{{ c.title }}</div>
+              <div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+                <div style="display: flex; gap: 8px;"><span style="font-size: 11px; font-weight: 700; color: #3c6b50; background: #e9f0ea; padding: 4px 10px; border-radius: 999px;">{{ c.level }}</span><span style="font-size: 11px; font-weight: 700; color: #77796e; background: #f2ece1; padding: 4px 10px; border-radius: 999px;">{{ c.weeks }}</span></div>
+                <div style="flex: 1;"><div style="font-weight: 700; font-size: 18px; margin-bottom: 6px;">{{ c.title }}</div><div style="font-size: 13px; color: #77796e; line-height: 1.55;">{{ c.blurb }}</div></div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid #f0e8db;"><div style="font-family: 'Instrument Serif', serif; font-size: 22px;">{{ c.priceLabel }}</div><button style="background: #24291f; color: #f4efe9; border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;">Enroll →</button></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <!-- FOOTER -->
+    <footer style="background: #24291f; color: #b8b2a4; margin-top: 20px;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: clamp(36px,5vw,56px) clamp(18px,4vw,40px);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 30px; margin-bottom: 36px;">
+          <div style="grid-column: 1 / -1; max-width: 320px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#5f8f72"/><path d="M25.5 12.2a10 10 0 1 0 0 15.6 8 8 0 0 1 0-15.6Z" fill="#f4efe9"/><circle cx="27.5" cy="20" r="2" fill="#c99a6a"/></svg>
+              <span style="font-family: 'Instrument Serif', serif; font-size: 24px; color: #f4efe9;">Noorish</span>
+            </div>
+            <p style="font-size: 14px; line-height: 1.6; margin: 0;">Salon-grade beauty &amp; wellness, delivered to your home across Pakistan. Radiance, nourished.</p>
+          </div>
+          <div><div style="color: #f4efe9; font-weight: 700; font-size: 14px; margin-bottom: 14px;">Services</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px;"><span>Facials</span><span>Massage</span><span>Waxing</span><span>Body polish</span></div></div>
+          <div><div style="color: #f4efe9; font-weight: 700; font-size: 14px; margin-bottom: 14px;">Company</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px;"><span>About us</span><span>Academy</span><span>Become a pro</span><span>Careers</span></div></div>
+          <div><div style="color: #f4efe9; font-weight: 700; font-size: 14px; margin-bottom: 14px;">Support</div><div style="display: flex; flex-direction: column; gap: 9px; font-size: 14px;"><span>Help center</span><span>Safety</span><span>Contact</span><span>Terms</span></div></div>
+        </div>
+        <div style="border-top: 1px solid #3a3f34; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px;">
+          <span>© 2026 Noorish. All rights reserved.</span>
+          <span>Made with care in Pakistan 🇵🇰</span>
+        </div>
+      </div>
+    </footer>
+
+    <!--CUST_VIEWS2-->
+
+  </div>
+  </sc-if>
+
+  <!-- ===================== SELLER DASHBOARD ===================== -->
+  <sc-if value="{{ isSeller }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100vh; animation: noorFade 0.4s ease;">
+    <header style="background: #fffdf9; border-bottom: 1px solid #e7ded1; position: sticky; top: 0; z-index: 50;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(18px,4vw,40px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#5f8f72"/><path d="M25.5 12.2a10 10 0 1 0 0 15.6 8 8 0 0 1 0-15.6Z" fill="#f4efe9"/><circle cx="27.5" cy="20" r="2" fill="#c99a6a"/></svg>
+          <span style="font-family: 'Instrument Serif', serif; font-size: 22px;">Noorish</span>
+          <span style="font-size: 11px; font-weight: 700; color: #3c6b50; background: #e9f0ea; padding: 4px 10px; border-radius: 999px;">PRO</span>
+        </div>
+        <div style="flex: 1;"></div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 999px; background: #5f8f72; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{ seller.initials }}</div>
+          <div><div style="font-weight: 700; font-size: 14px;">{{ seller.name }}</div><div style="font-size: 12px; color: #77796e;">{{ seller.rating }}★ · Beauty Pro</div></div>
+        </div>
+      </div>
+    </header>
+    <main style="max-width: 1200px; margin: 0 auto; padding: clamp(24px,4vw,40px) clamp(18px,4vw,40px);">
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 26px;">
+        <div>
+          <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(28px,4vw,40px); margin: 0; letter-spacing: -0.3px;">Good morning, Sana ☀️</h1>
+          <div style="font-size: 14px; color: #77796e; margin-top: 2px;">You have 1 more appointment today. Keep glowing!</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; background: #fffdf9; border: 1px solid #e7ded1; padding: 10px 16px; border-radius: 999px;">
+          <span style="width: 9px; height: 9px; border-radius: 999px; background: #5f8f72;"></span>
+          <span style="font-size: 13px; font-weight: 700;">Available for jobs</span>
+          <div style="width: 40px; height: 23px; border-radius: 999px; background: #5f8f72; position: relative;"><div style="position: absolute; top: 2px; left: 19px; width: 19px; height: 19px; border-radius: 999px; background: #fff;"></div></div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; margin-bottom: 30px;">
+        <sc-for list="{{ sellerStats }}" as="s" hint-placeholder-count="4">
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 20px;">
+            <div style="font-size: 13px; color: #77796e; font-weight: 500; margin-bottom: 10px;">{{ s.label }}</div>
+            <div style="font-family: 'Instrument Serif', serif; font-size: 32px; line-height: 1; color: #24291f;">{{ s.display }}</div>
+            <div style="font-size: 12px; font-weight: 600; margin-top: 8px; color: {{ s.accent }};">{{ s.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden;">
+        <div style="padding: 20px 22px; border-bottom: 1px solid #f0e8db; display: flex; align-items: center; justify-content: space-between;">
+          <h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 22px; margin: 0;">Today's schedule</h2>
+          <span style="font-size: 13px; color: #77796e; font-weight: 600;">Sat, 5 Jul</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <div style="min-width: 560px;">
+            <sc-for list="{{ sellerJobs }}" as="j" hint-placeholder-count="5">
+              <div style="display: flex; align-items: center; gap: 16px; padding: 15px 22px; border-bottom: 1px solid #f5efe4;">
+                <div style="width: 72px; font-weight: 700; font-size: 14px; color: #24291f;">{{ j.time }}</div>
+                <div style="flex: 2; min-width: 0;"><div style="font-weight: 700; font-size: 15px;">{{ j.service }}</div><div style="font-size: 12px; color: #77796e;">{{ j.client }} · {{ j.area }}</div></div>
+                <div style="flex: 1; text-align: right; font-weight: 700; font-size: 14px;">{{ j.priceLabel }}</div>
+                <div style="width: 100px; text-align: right;"><span style="{{ j.badge }}">{{ j.status }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <!-- ===================== ADMIN DASHBOARD ===================== -->
+  <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100vh; animation: noorFade 0.4s ease;">
+    <header style="background: #24291f; color: #f4efe9; position: sticky; top: 0; z-index: 50;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(18px,4vw,40px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#5f8f72"/><path d="M25.5 12.2a10 10 0 1 0 0 15.6 8 8 0 0 1 0-15.6Z" fill="#f4efe9"/><circle cx="27.5" cy="20" r="2" fill="#c99a6a"/></svg>
+          <span style="font-family: 'Instrument Serif', serif; font-size: 22px;">Noorish</span>
+          <span style="font-size: 11px; font-weight: 700; color: #f4efe9; background: #5f8f72; padding: 4px 10px; border-radius: 999px;">ADMIN</span>
+        </div>
+        <div style="flex: 1;"></div>
+        <div style="display: flex; gap: 6px; font-size: 13px; font-weight: 600;">
+          <span style="padding: 8px 14px; border-radius: 999px; background: #35392e; color: #f4efe9;">Overview</span>
+          <span style="padding: 8px 14px; border-radius: 999px; color: #b8b2a4;">Orders</span>
+          <span style="padding: 8px 14px; border-radius: 999px; color: #b8b2a4;">Inventory</span>
+          <span style="padding: 8px 14px; border-radius: 999px; color: #b8b2a4;">Products</span>
+        </div>
+      </div>
+    </header>
+    <main style="max-width: 1280px; margin: 0 auto; padding: clamp(24px,4vw,40px) clamp(18px,4vw,40px);">
+      <h1 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(28px,4vw,40px); margin: 0 0 22px; letter-spacing: -0.3px;">Operations overview</h1>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 16px; margin-bottom: 30px;">
+        <sc-for list="{{ adminStats }}" as="s" hint-placeholder-count="4">
+          <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 20px; padding: 20px;">
+            <div style="font-size: 13px; color: #77796e; font-weight: 500; margin-bottom: 10px;">{{ s.label }}</div>
+            <div style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; color: #24291f;">{{ s.display }}</div>
+            <div style="font-size: 12px; font-weight: 600; margin-top: 8px; color: {{ s.accent }};">{{ s.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- recent orders -->
+      <div style="background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden; margin-bottom: 24px;">
+        <div style="padding: 20px 22px; border-bottom: 1px solid #f0e8db;"><h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 22px; margin: 0;">Recent orders</h2></div>
+        <div style="overflow-x: auto;"><div style="min-width: 720px;">
+          <div style="display: flex; padding: 12px 22px; font-size: 12px; font-weight: 700; color: #9a9284; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #f0e8db;">
+            <div style="width: 90px;">Order</div><div style="flex: 1.4;">Client</div><div style="flex: 1.6;">Service</div><div style="flex: 1.2;">Pro</div><div style="width: 110px; text-align: right;">Amount</div><div style="width: 120px; text-align: right;">Status</div>
+          </div>
+          <sc-for list="{{ adminOrders }}" as="o" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; padding: 14px 22px; border-bottom: 1px solid #f5efe4; font-size: 14px;">
+              <div style="width: 90px; font-weight: 700; color: #5f8f72;">{{ o.id }}</div>
+              <div style="flex: 1.4; font-weight: 600;">{{ o.client }}</div>
+              <div style="flex: 1.6; color: #5c6156;">{{ o.service }}</div>
+              <div style="flex: 1.2; color: #5c6156;">{{ o.pro }}</div>
+              <div style="width: 110px; text-align: right; font-weight: 700;">{{ o.amountLabel }}</div>
+              <div style="width: 120px; text-align: right;"><span style="{{ o.badge }}">{{ o.status }}</span></div>
+            </div>
+          </sc-for>
+        </div></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+        <!-- inventory -->
+        <div style="flex: 1; min-width: 320px; background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden;">
+          <div style="padding: 20px 22px; border-bottom: 1px solid #f0e8db; display: flex; justify-content: space-between; align-items: center;"><h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 22px; margin: 0;">Inventory</h2><span style="font-size: 12px; font-weight: 700; color: #a5743f; background: #f5e9df; padding: 5px 11px; border-radius: 999px;">3 low</span></div>
+          <sc-for list="{{ adminInventory }}" as="it" hint-placeholder-count="5">
+            <div style="padding: 15px 22px; border-bottom: 1px solid #f5efe4;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px;">
+                <div><div style="font-weight: 600; font-size: 14px;">{{ it.name }}</div><div style="font-size: 12px; color: #9a9284;">{{ it.sku }} · {{ it.stockLabel }}</div></div>
+                <span style="{{ it.badge }}">{{ it.badgeLabel }}</span>
+              </div>
+              <div style="height: 7px; background: #f0e8db; border-radius: 999px; overflow: hidden;"><div style="{{ it.barStyle }}"></div></div>
+            </div>
+          </sc-for>
+        </div>
+        <!-- products -->
+        <div style="flex: 1; min-width: 320px; background: #fffdf9; border: 1px solid #eee5d7; border-radius: 22px; overflow: hidden;">
+          <div style="padding: 20px 22px; border-bottom: 1px solid #f0e8db; display: flex; justify-content: space-between; align-items: center;"><h2 style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 22px; margin: 0;">Services</h2><button style="background: #5f8f72; color: #fff; border: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 999px;">+ New</button></div>
+          <sc-for list="{{ adminProducts }}" as="p" hint-placeholder-count="5">
+            <div style="padding: 15px 22px; border-bottom: 1px solid #f5efe4; display: flex; align-items: center; gap: 14px;">
+              <div style="flex: 1;"><div style="font-weight: 600; font-size: 14px;">{{ p.name }}</div><div style="font-size: 12px; color: #9a9284;">{{ p.cat }} · {{ p.bookings }} bookings</div></div>
+              <div style="font-weight: 700; font-size: 14px; white-space: nowrap;">{{ p.priceLabel }}</div>
+              <div style="display: flex; align-items: center; gap: 8px; min-width: 84px; justify-content: flex-end;">
+                <span style="{{ p.statusColor }}">{{ p.statusLabel }}</span>
+                <div style="{{ p.toggleStyle }}"><div style="{{ p.knobStyle }}"></div></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <!--SELLER_ADMIN-->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = {
+    role: 'customer',
+    view: 'home',
+    cart: [],
+    dateIdx: null,
+    timeIdx: null,
+    address: '',
+    pay: 'online',
+    order: null,
+    reviewFilter: 'all',
+  };
+
+  SERVICES = [
+    { id: 'polish', name: 'Full Body Polishing', price: 4999, duration: 90, tint: '#f0e6d8', blurb: 'Exfoliating glow-up polish for silky, radiant skin head to toe.', cat: 'Body' },
+    { id: 'cleanse', name: 'Cleansing', price: 1500, duration: 40, tint: '#e9f0ea', blurb: 'Deep-clean express treatment to unclog and refresh your skin.', cat: 'Facial' },
+    { id: 'massage', name: 'Full Body Massage', price: 3000, duration: 60, tint: '#eef0e6', blurb: 'Relaxing full-body massage to melt away tension and stress.', cat: 'Massage' },
+    { id: 'sfmassage', name: 'Shoulder + Foot Massage', price: 2000, duration: 30, tint: '#f0ebe2', blurb: 'Targeted 30-min relief for tired shoulders and aching feet.', cat: 'Massage' },
+    { id: 'wax', name: 'Full Body Waxing', price: 4500, duration: 75, tint: '#f2e8de', blurb: 'Smooth, salon-grade waxing with gentle, premium wax.', cat: 'Body' },
+    { id: 'derma', name: 'Dermaclear Facial', price: 3200, duration: 60, tint: '#e9eef0', blurb: 'Clarifying facial that tackles dullness, spots and congestion.', cat: 'Facial' },
+    { id: 'hydra', name: 'Hydra Facial', price: 7000, duration: 75, tint: '#e6eef0', blurb: 'Signature deep-hydration facial for a plump, luminous finish.', cat: 'Facial' },
+  ];
+
+  STEPS = [
+    { num: '1', title: 'Pick your services', body: 'Browse the full menu and add facials, massages or waxing to your cart.' },
+    { num: '2', title: 'Choose date & time', body: 'Select a slot that fits your day — including same-day appointments.' },
+    { num: '3', title: 'A pro comes to you', body: 'A vetted professional arrives with company-approved products and kit.' },
+    { num: '4', title: 'Relax & pay your way', body: 'Enjoy your treatment, then pay online or in cash after the service.' },
+  ];
+
+  REVIEWS = [
+    { id: 1, name: 'Ayesha Malik', area: 'DHA, Lahore', service: 'Hydra Facial', rating: 5, tint: '#e6eef0', text: 'Absolutely glowing afterwards. Sana was punctual, professional and set up a mini-spa in my bedroom. Booking again for sure.' },
+    { id: 2, name: 'Zoya Ahmed', area: 'Gulberg, Lahore', service: 'Full Body Massage', rating: 5, tint: '#eef0e6', text: 'Best decision on a stressful week. No traffic, no waiting — just deep relaxation at home. The products smelled divine.' },
+    { id: 3, name: 'Mahnoor R.', area: 'Bahria Town, Isb', service: 'Full Body Waxing', rating: 4, tint: '#f2e8de', text: 'Very gentle and hygienic, everything sealed and fresh. Slightly late but messaged me ahead, so no complaints.' },
+    { id: 4, name: 'Fatima J.', area: 'Clifton, Karachi', service: 'Dermaclear Facial', rating: 5, tint: '#e9eef0', text: 'My skin has never looked better. Transparent pricing and she explained every step. Felt safe and pampered.' },
+    { id: 5, name: 'Sana Tariq', area: 'Johar Town, Lahore', service: 'Full Body Polishing', rating: 5, tint: '#f0e6d8', text: 'Luxurious from start to finish. Skin is baby-soft. Paid cash after, super convenient.' },
+    { id: 6, name: 'Hafsa N.', area: 'Nazimabad, Karachi', service: 'Cleansing', rating: 4, tint: '#e9f0ea', text: 'Quick, effective and affordable. Perfect for a mid-week refresh. Will try the facial next.' },
+  ];
+
+  COURSES = [
+    { id: 'c1', title: 'Bridal Makeup Mastery', level: 'Advanced', weeks: '6 weeks', price: 35000, tint: '#f0e6d8', blurb: 'Camera-ready bridal looks, HD base theory, and client handling.' },
+    { id: 'c2', title: 'Everyday Glam Basics', level: 'Beginner', weeks: '3 weeks', price: 15000, tint: '#e9f0ea', blurb: 'Foundations of skin prep, eyes and finishing for the amateur artist.' },
+    { id: 'c3', title: 'Skincare & Facial Therapy', level: 'Intermediate', weeks: '4 weeks', price: 22000, tint: '#e6eef0', blurb: 'Professional facial protocols, product science and hygiene.' },
+  ];
+
+  ACCOUNT = {
+    active: { id: 'NR-7482', service: 'Hydra Facial + Cleansing', pro: 'Sana Aftab', date: 'Today, 5 Jul', time: '3:00 PM', total: 8500, stage: 2 },
+    stages: ['Booked', 'Pro assigned', 'On the way', 'In progress', 'Completed'],
+    past: [
+      { id: 'NR-7120', service: 'Full Body Massage', date: '28 Jun 2026', total: 3000, rating: 5 },
+      { id: 'NR-6988', service: 'Dermaclear Facial', date: '14 Jun 2026', total: 3200, rating: 5 },
+      { id: 'NR-6740', service: 'Full Body Waxing', date: '2 Jun 2026', total: 4500, rating: 4 },
+    ],
+  };
+
+  SELLER = {
+    name: 'Sana Aftab', rating: 4.9, initials: 'SA',
+    stats: [
+      { label: "Today's earnings", value: 12500, money: true, sub: '+18% vs yesterday', accent: '#5f8f72' },
+      { label: 'Jobs today', value: 4, money: false, sub: '1 remaining', accent: '#c99a6a' },
+      { label: 'This week', value: 68400, money: true, sub: '19 jobs done', accent: '#5f8f72' },
+      { label: 'Rating', value: 4.9, money: false, star: true, sub: '312 reviews', accent: '#c99a6a' },
+    ],
+    jobs: [
+      { time: '9:00 AM', service: 'Hydra Facial', client: 'Ayesha M.', area: 'DHA Phase 5', price: 7000, status: 'Completed' },
+      { time: '11:30 AM', service: 'Cleansing', client: 'Zoya A.', area: 'Gulberg III', price: 1500, status: 'Completed' },
+      { time: '1:00 PM', service: 'Full Body Massage', client: 'Hina R.', area: 'Model Town', price: 3000, status: 'Completed' },
+      { time: '3:00 PM', service: 'Hydra Facial + Cleansing', client: 'Hira K.', area: 'Clifton', price: 8500, status: 'On the way' },
+      { time: '6:00 PM', service: 'Dermaclear Facial', client: 'Mehak S.', area: 'Bahria Town', price: 3200, status: 'Upcoming' },
+    ],
+  };
+
+  ADMIN = {
+    stats: [
+      { label: 'Revenue (Jul)', value: 2840000, money: true, sub: '+24% MoM', accent: '#5f8f72' },
+      { label: 'Bookings', value: 486, money: false, sub: '38 today', accent: '#c99a6a' },
+      { label: 'Active pros', value: 312, money: false, sub: '287 online now', accent: '#5f8f72' },
+      { label: 'Low stock items', value: 3, money: false, sub: 'Needs reorder', accent: '#b9695f' },
+    ],
+    orders: [
+      { id: 'NR-7482', client: 'Hira Khan', service: 'Hydra Facial +1', pro: 'Sana Aftab', amount: 8500, status: 'In progress' },
+      { id: 'NR-7481', client: 'Ayesha Malik', service: 'Full Body Polishing', pro: 'Rida N.', amount: 4999, status: 'Confirmed' },
+      { id: 'NR-7479', client: 'Zoya Ahmed', service: 'Full Body Massage', pro: 'Nimra F.', amount: 3000, status: 'Completed' },
+      { id: 'NR-7476', client: 'Mahnoor R.', service: 'Full Body Waxing', pro: 'Sana Aftab', amount: 4500, status: 'Completed' },
+      { id: 'NR-7475', client: 'Fatima J.', service: 'Dermaclear Facial', pro: 'Iqra B.', amount: 3200, status: 'Cancelled' },
+    ],
+    inventory: [
+      { name: 'Hydra serum ampoules', sku: 'HYD-024', stock: 8, threshold: 20 },
+      { name: 'Massage oil (lavender)', sku: 'OIL-011', stock: 42, threshold: 15 },
+      { name: 'Waxing strips (roll)', sku: 'WAX-007', stock: 12, threshold: 25 },
+      { name: 'Facial masks (sheet)', sku: 'MSK-030', stock: 96, threshold: 30 },
+      { name: 'Body polish scrub', sku: 'PLS-002', stock: 5, threshold: 18 },
+    ],
+    products: [
+      { name: 'Hydra Facial', cat: 'Facial', price: 7000, active: true, bookings: 142 },
+      { name: 'Full Body Polishing', cat: 'Body', price: 4999, active: true, bookings: 98 },
+      { name: 'Full Body Waxing', cat: 'Body', price: 4500, active: true, bookings: 76 },
+      { name: 'Full Body Massage', cat: 'Massage', price: 3000, active: true, bookings: 121 },
+      { name: 'Dermaclear Facial', cat: 'Facial', price: 3200, active: false, bookings: 54 },
+    ],
+  };
+
+  statusStyle(s) {
+    const map = {
+      'Completed': 'background:#e9f0ea;color:#3c6b50;', 'On the way': 'background:#f7efe4;color:#a5743f;',
+      'Upcoming': 'background:#eef0f2;color:#5a6472;', 'In progress': 'background:#f7efe4;color:#a5743f;',
+      'Confirmed': 'background:#e9f0ea;color:#3c6b50;', 'Cancelled': 'background:#f5e4e2;color:#a5544b;',
+    };
+    return 'font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;' + (map[s] || 'background:#eee;color:#555;');
+  }
+
+  stars(n) { return '★★★★★☆☆☆☆☆'.slice(5 - n, 10 - n); }
+
+  fmt(n) { return 'Rs ' + n.toLocaleString('en-PK'); }
+  durLabel(m) { return m >= 60 ? (m % 60 ? (m/60|0)+'h '+(m%60)+'m' : (m/60|0)+'h') : m + ' min'; }
+
+  decorate(s) {
+    return Object.assign({}, s, {
+      priceLabel: this.fmt(s.price),
+      durationLabel: this.durLabel(s.duration),
+      add: () => this.addToCart(s),
+    });
+  }
+
+  addToCart(s) {
+    if (this.state.cart.find(c => c.id === s.id)) { this.go('booking'); return; }
+    this.setState({ cart: [...this.state.cart, s], view: 'booking' });
+  }
+  removeFromCart(id) { this.setState({ cart: this.state.cart.filter(c => c.id !== id) }); }
+  go(view) { this.setState({ view }); if (typeof window !== 'undefined') window.scrollTo(0, 0); }
+
+  dateOptions() {
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const out = [];
+    const base = new Date(2026, 6, 5);
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(base); d.setDate(base.getDate() + i);
+      out.push({ idx: i, dow: i === 0 ? 'Today' : days[d.getDay()], day: d.getDate(), mon: months[d.getMonth()] });
+    }
+    return out;
+  }
+  TIMES = ['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM','7:00 PM'];
+
+  confirmBooking() {
+    const total = this.state.cart.reduce((a, c) => a + c.price, 0);
+    const d = this.dateOptions()[this.state.dateIdx || 0];
+    const order = {
+      id: 'NR-' + (7200 + Math.floor(Math.random() * 800)),
+      items: this.state.cart,
+      total,
+      date: d.dow + ', ' + d.day + ' ' + d.mon,
+      time: this.TIMES[this.state.timeIdx || 0],
+      pay: this.state.pay,
+      pro: 'Sana Aftab',
+    };
+    this.setState({ order, view: 'confirm', cart: [] });
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
+  }
+
+  tabStyle(active) {
+    return 'font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer; transition: all .2s; ' +
+      (active ? 'background: #f4efe9; color: #24291f;' : 'background: transparent; color: #b8b2a4;');
+  }
+
+  renderVals() {
+    const { role, view, cart, pay, dateIdx, timeIdx } = this.state;
+    const total = cart.reduce((a, c) => a + c.price, 0);
+    const dates = this.dateOptions().map(d => ({
+      ...d, selected: dateIdx === d.idx,
+      cardStyle: 'flex: 1; min-width: 78px; cursor: pointer; text-align: center; padding: 14px 8px; border-radius: 16px; border: 1.5px solid ' + (dateIdx === d.idx ? '#5f8f72' : '#e7ded1') + '; background: ' + (dateIdx === d.idx ? '#e9f0ea' : '#fffdf9') + '; transition: all .18s;',
+      pick: () => this.setState({ dateIdx: d.idx }),
+    }));
+    const times = this.TIMES.map((t, i) => ({
+      label: t, selected: timeIdx === i,
+      cardStyle: 'flex: 1; min-width: 96px; cursor: pointer; text-align: center; padding: 12px 8px; border-radius: 14px; font-weight: 600; font-size: 14px; border: 1.5px solid ' + (timeIdx === i ? '#5f8f72' : '#e7ded1') + '; background: ' + (timeIdx === i ? '#e9f0ea' : '#fffdf9') + '; color: ' + (timeIdx === i ? '#3c6b50' : '#24291f') + '; transition: all .18s;',
+      pick: () => this.setState({ timeIdx: i }),
+    }));
+    const order = this.state.order;
+    return {
+      isCustomer: role === 'customer',
+      isSeller: role === 'seller',
+      isAdmin: role === 'admin',
+      isHome: view === 'home',
+      isServices: view === 'services',
+      isBooking: view === 'booking',
+      isConfirm: view === 'confirm',
+      isAccount: view === 'account',
+      isReviews: view === 'reviews',
+      isTraining: view === 'training',
+
+      setCustomer: () => this.setState({ role: 'customer' }),
+      setSeller: () => this.setState({ role: 'seller' }),
+      setAdmin: () => this.setState({ role: 'admin' }),
+      tabCustomer: this.tabStyle(role === 'customer'),
+      tabSeller: this.tabStyle(role === 'seller'),
+      tabAdmin: this.tabStyle(role === 'admin'),
+
+      goHome: () => this.go('home'),
+      goServices: () => this.go('services'),
+      goBooking: () => this.go('booking'),
+      goAccount: () => this.go('account'),
+      goReviews: () => this.go('reviews'),
+      goTraining: () => this.go('training'),
+
+      featured: this.SERVICES.slice(0, 4).map(s => this.decorate(s)),
+      steps: this.STEPS,
+
+      reviews: this.REVIEWS.map(r => ({ ...r, starStr: this.stars(r.rating) })),
+      avgRating: '4.8',
+      reviewCount: '2,340',
+      ratingBars: [
+        { label: '5', pct: '78%', width: 'width: 78%;' },
+        { label: '4', pct: '16%', width: 'width: 16%;' },
+        { label: '3', pct: '4%', width: 'width: 4%;' },
+        { label: '2', pct: '1%', width: 'width: 1%;' },
+        { label: '1', pct: '1%', width: 'width: 1%;' },
+      ],
+      courses: this.COURSES.map(c => ({ ...c, priceLabel: this.fmt(c.price) })),
+
+      acctActive: this.ACCOUNT.active,
+      acctActiveTotal: this.fmt(this.ACCOUNT.active.total),
+      acctStages: this.ACCOUNT.stages.map((s, i) => ({
+        label: s, done: i <= this.ACCOUNT.active.stage, current: i === this.ACCOUNT.active.stage, notLast: i < this.ACCOUNT.stages.length - 1,
+        dotStyle: 'width: 30px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; ' +
+          (i < this.ACCOUNT.active.stage ? 'background: #5f8f72; color: #fff;' : i === this.ACCOUNT.active.stage ? 'background: #5f8f72; color: #fff; box-shadow: 0 0 0 5px #e9f0ea;' : 'background: #ece3d5; color: #a99c86;'),
+        lineStyle: 'flex: 1; height: 3px; border-radius: 2px; background: ' + (i < this.ACCOUNT.active.stage ? '#5f8f72' : '#ece3d5') + ';',
+        labelStyle: 'font-size: 11px; margin-top: 7px; text-align: center; font-weight: 600; color: ' + (i <= this.ACCOUNT.active.stage ? '#3c6b50' : '#a99c86') + ';',
+      })),
+      acctPast: this.ACCOUNT.past.map(p => ({ ...p, totalLabel: this.fmt(p.total), starStr: this.stars(p.rating) })),
+
+      seller: this.SELLER,
+      sellerStats: this.SELLER.stats.map(s => ({ ...s, display: s.money ? this.fmt(s.value) : (s.star ? s.value + '★' : String(s.value)) })),
+      sellerJobs: this.SELLER.jobs.map(j => ({ ...j, priceLabel: this.fmt(j.price), badge: this.statusStyle(j.status) })),
+
+      adminStats: this.ADMIN.stats.map(s => ({ ...s, display: s.money ? this.fmt(s.value) : String(s.value) })),
+      adminOrders: this.ADMIN.orders.map(o => ({ ...o, amountLabel: this.fmt(o.amount), badge: this.statusStyle(o.status) })),
+      adminInventory: this.ADMIN.inventory.map(it => {
+        const low = it.stock <= it.threshold;
+        return { ...it, low, pct: Math.min(100, Math.round(it.stock / (it.threshold * 2) * 100)),
+          barStyle: 'width:' + Math.min(100, Math.round(it.stock / (it.threshold * 2) * 100)) + '%;height:100%;border-radius:999px;background:' + (low ? '#c98a5a' : '#5f8f72') + ';',
+          badge: low ? 'font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f5e9df;color:#a5743f;' : 'font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9f0ea;color:#3c6b50;',
+          badgeLabel: low ? 'Reorder' : 'In stock',
+          stockLabel: it.stock + ' units' };
+      }),
+      adminProducts: this.ADMIN.products.map(p => ({ ...p, priceLabel: this.fmt(p.price),
+        toggleStyle: 'width:40px;height:23px;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0;background:' + (p.active ? '#5f8f72' : '#d5cdbe') + ';',
+        knobStyle: 'position:absolute;top:2px;left:' + (p.active ? '19px' : '2px') + ';width:19px;height:19px;border-radius:999px;background:#fff;transition:left .2s;',
+        statusLabel: p.active ? 'Live' : 'Paused',
+        statusColor: 'font-size:12px;font-weight:700;color:' + (p.active ? '#3c6b50' : '#a99c86') + ';' })),
+
+      cartCount: cart.length,
+      cartTotalLabel: this.fmt(total),
+
+      allServices: this.SERVICES.map(s => this.decorate(s)),
+      cartItems: cart.map(c => Object.assign(this.decorate(c), { remove: () => this.removeFromCart(c.id) })),
+      cartEmpty: cart.length === 0,
+      cartNotEmpty: cart.length > 0,
+      subtotalLabel: this.fmt(total),
+      visitFeeLabel: total > 0 ? 'Free' : '—',
+      grandTotalLabel: this.fmt(total),
+
+      dates, times,
+      payOnline: pay === 'online',
+      payCash: pay === 'cash',
+      selectOnline: () => this.setState({ pay: 'online' }),
+      selectCash: () => this.setState({ pay: 'cash' }),
+      setAddress: (e) => this.setState({ address: e.target.value }),
+      payBorderOnline: pay === 'online' ? '#5f8f72' : '#e7ded1',
+      payBgOnline: pay === 'online' ? '#e9f0ea' : '#faf7f1',
+      payBorderCash: pay === 'cash' ? '#c99a6a' : '#e7ded1',
+      payBgCash: pay === 'cash' ? '#f7efe4' : '#faf7f1',
+      canConfirm: cart.length > 0 && dateIdx !== null && timeIdx !== null,
+      confirmDisabled: !(cart.length > 0 && dateIdx !== null && timeIdx !== null),
+      confirmBtnStyle: 'width: 100%; border: none; font-family: inherit; font-size: 15px; font-weight: 700; padding: 15px; border-radius: 999px; transition: all .2s; ' +
+        ((cart.length > 0 && dateIdx !== null && timeIdx !== null)
+          ? 'background: #5f8f72; color: #fff; cursor: pointer;'
+          : 'background: #4a5046; color: #8a8578; cursor: not-allowed;'),
+      confirmHint: (dateIdx === null || timeIdx === null) ? 'Pick a date and time to continue' : 'No charge until the service is complete',
+      confirm: () => this.confirmBooking(),
+
+      orderId: order ? order.id : '',
+      orderPro: order ? order.pro : '',
+      orderDate: order ? order.date : '',
+      orderTime: order ? order.time : '',
+
+      order,
+      orderItems: order ? order.items.map(s => this.decorate(s)) : [],
+      orderTotalLabel: order ? this.fmt(order.total) : '',
+      orderPayLabel: order ? (order.pay === 'online' ? 'Paid online' : 'Cash after service') : '',
+    };
+  }
+}
+</script>
+</body>
+</html>
